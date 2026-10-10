@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18273a">
+  <title>RAPO | Reflection Anchors for Visual Retention · NeurIPS 2026</title>
+  <meta name="description" content="RAPO preserves visual evidence in long-chain multimodal reasoning through high-entropy reflection anchors and propagation-aware policy optimization. NeurIPS 2026.">
+  <link rel="canonical" href="https://coder-gx.github.io/RAPO/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RAPO · Reflection Anchors for Visual Retention">
+  <meta property="og:description" content="Keep visual evidence grounded throughout long-chain multimodal reasoning. NeurIPS 2026.">
+  <meta property="og:url" content="https://coder-gx.github.io/RAPO/">
+  <meta property="og:image" content="https://coder-gx.github.io/RAPO/assets/images/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="RAPO home"><span class="brand-mark" aria-hidden="true">R<span></span></span>RAPO</a>
+      <div class="nav-links">
+        <a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#citation">Citation</a>
+      </div>
+      <a class="nav-code" href="https://github.com/coder-gx/RAPO" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="paper-title">
+      <div class="venue"><span class="venue-dot" aria-hidden="true"></span>NeurIPS 2026</div>
+      <div class="hero-wordmark" aria-hidden="true">RAP<span>O</span></div>
+      <h1 id="paper-title">Reflection Anchors for Propagation-Aware Visual Retention in Long-Chain Multimodal Reasoning</h1>
+      <div class="authors" aria-label="Authors">
+        <a href="mailto:gongxuan0610@sjtu.edu.cn">Xuan Gong<sup>1</sup></a>
+        <span>Hanbo Huang<sup>1</sup></span><span>Hao Zheng<sup>1</sup></span>
+        <span>Yiran Zhang<sup>1</sup></span><span>Wenbin Dai<sup>1,2</sup></span>
+        <span>Weishu Zhao<sup>1</sup></span><a href="mailto:lsy18602808513@sjtu.edu.cn">Shiyu Liang<sup>1,†</sup></a>
+      </div>
+      <p class="affiliations"><span><sup>1</sup> Shanghai Jiao Tong University</span><span><sup>2</sup> Lanzhou University</span></p>
+      <p class="correspondence">† Corresponding author</p>
+      <div class="resource-links">
+        <a class="button button-primary" href="https://arxiv.org/abs/2605.09614" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v5h4M10 12h5M10 16h5"/></svg>Paper <span class="button-detail">arXiv</span><span aria-hidden="true">↗</span>
+        </a>
+        <a class="button" href="https://github.com/coder-gx/RAPO" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 19"/></svg>Code<span aria-hidden="true">↗</span>
+        </a>
+        <a class="button" href="https://openreview.net/forum?id=ntMmMXGVwZ" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5-9 5zM6 11v7c4 3 8 3 12 0v-7m3-2v8"/></svg>Workshop<span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="hero-summary">Keep visual evidence in the loop.<br><span>Train sparse reflection anchors to carry visual influence<br class="desktop-break"> through long reasoning chains.</span></p>
+      <a class="explore-link" href="#overview">Explore RAPO <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="overview container" id="overview" aria-labelledby="overview-title">
+      <div class="section-heading compact-heading">
+        <p class="eyebrow">The idea at a glance</p>
+        <h2 id="overview-title">Small updates. Lasting visual influence.</h2>
+        <p>RAPO selects uncertain branching points in a reasoning trajectory and trains the policy to preserve visual dependence in the continuation.</p>
+      </div>
+      <figure class="figure overview-figure">
+        <button class="figure-expand" type="button" data-figure="assets/images/method-overview.webp" data-title="RAPO method overview" aria-label="Expand RAPO method overview">
+          <img src="assets/images/method-overview.webp" width="1841" height="519" alt="RAPO training overview: a visual rollout is reused in a chain-masked forward pass; high-entropy anchor positions receive a visual contrastive KL training signal and group-based policy updates." fetchpriority="high">
+          <span class="expand-label"><span aria-hidden="true">⤢</span> Expand</span>
+        </button>
+        <figcaption><span class="figure-number">Figure 1</span> Entropy selects where to update. Chain-masked contrastive KL encourages visual influence to persist downstream.</figcaption>
+      </figure>
+      <div class="highlights">
+        <div><span class="highlight-number">20<span>%</span></span><p>High-entropy positions selected<br>as training anchors</p></div>
+        <div><span class="highlight-number">6</span><p>Reasoning and general-domain<br>evaluation benchmarks</p></div>
+        <div><span class="highlight-number">Native</span><p>Standard decoding at inference,<br>without visual re-injection</p></div>
+      </div>
+    </section>
+
+    <section class="motivation-section section-tint" aria-labelledby="motivation-title">
+      <div class="container motivation-layout">
+        <div class="section-heading">
+          <p class="eyebrow">The challenge</p>
+          <h2 id="motivation-title">Longer reasoning.<br>Fading visual evidence.</h2>
+          <p>As a multimodal chain of thought grows, later steps can rely increasingly on the generated text and lose their connection to the image.</p>
+          <p>RAPO asks: <strong>where can a small policy update make visual evidence matter in future reasoning?</strong></p>
+        </div>
+        <div class="concept" role="img" aria-label="Conceptual illustration: baseline visual influence fades along a reasoning chain, while reflection anchors help carry visual evidence forward in RAPO.">
+          <div class="concept-top"><span class="concept-image"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 6-6 5 5 3-3 4 4"/></svg></span><span>Visual evidence</span><span class="concept-arrow" aria-hidden="true">↘</span></div>
+          <div class="concept-row"><span class="concept-label">Baseline</span><div class="concept-chain baseline-chain"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div></div>
+          <div class="concept-row"><span class="concept-label">RAPO</span><div class="concept-chain rapo-chain"><i></i><b></b><i class="anchor-node"></i><b></b><i></i><b></b><i class="anchor-node"></i><b></b><i></i></div></div>
+          <div class="concept-legend"><span><i class="legend-dot"></i> Visual influence</span><span><i class="legend-dot anchor-dot"></i> Reflection anchor</span></div>
+          <p class="concept-caption">Conceptual illustration · reasoning progresses from left to right</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading">
+        <p class="eyebrow">Reflection-anchor policy optimization</p>
+        <h2 id="method-title">Select by uncertainty.<br>Train for propagation.</h2>
+        <p>An information-theoretic analysis motivates two ingredients: local branching room and downstream visual relevance. RAPO turns them into a practical policy optimization method.</p>
+      </div>
+      <ol class="method-steps">
+        <li><span class="step-number">01</span><h3>Generate trajectories</h3><p>Sample reasoning rollouts with the image and prompt, recording next-token distributions.</p></li>
+        <li><span class="step-number">02</span><h3>Select reflection anchors</h3><p>Keep the top 20% of positions by token entropy, where multiple continuations remain plausible.</p></li>
+        <li><span class="step-number">03</span><h3>Measure visual dependence</h3><p>Compare normal continuations with a chain-masked reference over a finite downstream window.</p></li>
+        <li><span class="step-number">04</span><h3>Optimize the policy</h3><p>Combine group-based task rewards with a visual-dependence objective at the selected anchors.</p></li>
+      </ol>
+      <div class="method-detail">
+        <div class="method-detail-copy"><p class="eyebrow">Why chain masking?</p><h3>Follow the influence<br>beyond one token.</h3><p>The chain mask blocks visual access and evidence from preceding anchors while retaining the rest of the textual context. A finite-window contrastive KL supplies a tractable training signal for downstream visual dependence.</p><p class="inline-note">All anchor selection and masking happen during training. The learned policy decodes normally at inference.</p></div>
+        <figure class="figure mask-figure">
+          <button class="figure-expand" type="button" data-figure="assets/images/chain-mask.webp" data-title="Causal mask and chain mask" aria-label="Expand chain-mask comparison"><img src="assets/images/chain-mask.webp" width="2469" height="1286" alt="Side-by-side attention matrices comparing a causal mask with RAPO's chain mask, which blocks access to visual tokens and earlier anchors." loading="lazy"><span class="expand-label"><span aria-hidden="true">⤢</span> Expand</span></button>
+          <figcaption><span class="figure-number">Figure 3</span> Structured masking isolates a local visual-dependence signal.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <div class="results-heading"><div class="section-heading"><p class="eyebrow">Main results</p><h2 id="results-title">Stronger visual reasoning<br>across model scales.</h2><p>Compare methods within the same backbone across six multimodal benchmarks.</p></div><label class="model-control" for="backbone"><span>Choose a backbone</span><select id="backbone"><option value="qwen3-2b">Qwen3-VL-2B-Instruct</option><option value="qwen3-8b">Qwen3-VL-8B-Instruct</option><option value="qwen25-7b">Qwen2.5-VL-7B-Instruct</option><option value="qwen2-7b">Qwen2-VL-7B-Instruct</option></select></label></div>
+        <div class="results-card">
+          <div class="results-summary"><div><span class="eyebrow">Average across six benchmarks</span><h3 id="result-backbone">Qwen3-VL-2B-Instruct</h3></div><div class="result-gain"><strong id="result-gain">+5.85</strong><span id="gain-comparison">percentage points vs. Base</span></div></div>
+          <div id="average-chart" class="average-chart" role="img" aria-label="Average mean@8 accuracy: Base 37.16, GRPO 40.79, PAPO G 40.44, VPPO G 40.90, RAPO G 43.01.">
+            <div class="chart-row"><span>Base</span><div class="bar-track"><div class="bar" style="width:46.45%"></div></div><strong>37.16</strong></div>
+            <div class="chart-row"><span>GRPO</span><div class="bar-track"><div class="bar" style="width:50.9875%"></div></div><strong>40.79</strong></div>
+            <div class="chart-row"><span>PAPO<sub>G</sub></span><div class="bar-track"><div class="bar" style="width:50.55%"></div></div><strong>40.44</strong></div>
+            <div class="chart-row"><span>VPPO<sub>G</sub></span><div class="bar-track"><div class="bar" style="width:51.125%"></div></div><strong>40.90</strong></div>
+            <div class="chart-row ours"><span>RAPO<sub>G</sub></span><div class="bar-track"><div class="bar" style="width:53.7625%"></div></div><strong>43.01</strong></div>
+            <div class="chart-axis"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Benchmark results table; scroll horizontally on small screens">
+            <table class="results-table"><caption id="table-caption">Table 1 · Qwen3-VL-2B-Instruct · mean@8 accuracy (%)</caption><thead><tr class="table-groups"><th rowspan="2" scope="col">Method</th><th colspan="4" scope="colgroup">Reasoning-intensive</th><th colspan="2" scope="colgroup">General-domain</th><th rowspan="2" scope="col">Avg.</th></tr><tr><th scope="col">MathVision</th><th scope="col">MathVerse</th><th scope="col">EMMA</th><th scope="col">LogicVista</th><th scope="col">MMMU-Pro</th><th scope="col">RealWorldQA</th></tr></thead><tbody id="results-body">
+              <tr><th scope="row">Base</th><td>27.30</td><td>36.75</td><td>26.87</td><td>47.13</td><td>24.44</td><td>60.47</td><td>37.16</td></tr>
+              <tr><th scope="row">GRPO</th><td>28.29</td><td>44.35</td><td>28.50</td><td>48.71</td><td>30.61</td><td>64.28</td><td>40.79</td></tr>
+              <tr><th scope="row">PAPO<sub>G</sub></th><td>28.29</td><td>45.18</td><td>27.25</td><td>46.43</td><td>31.45</td><td>64.05</td><td>40.44</td></tr>
+              <tr><th scope="row">VPPO<sub>G</sub></th><td>30.59</td><td>45.43</td><td>28.75</td><td>45.76</td><td>31.73</td><td>63.14</td><td>40.90</td></tr>
+              <tr class="ours"><th scope="row">RAPO<sub>G</sub></th><td><strong>33.55</strong></td><td><strong>46.13</strong></td><td><strong>31.25</strong></td><td><strong>49.55</strong></td><td><strong>32.20</strong></td><td><strong>65.36</strong></td><td><strong>43.01</strong></td></tr>
+            </tbody></table>
+          </div>
+          <p class="table-note" id="comparison-note">Qwen3-VL baselines are retrained under controlled settings. Scores report mean@8 accuracy, not pass@8. G and D denote GRPO- and DAPO-based variants.</p>
+          <p class="sr-only" id="results-status" aria-live="polite"></p>
+        </div>
+        <details class="training-details"><summary>Evaluation and training details<span aria-hidden="true">+</span></summary><div><p>Evaluation uses temperature 1.0, a maximum generation length of 8,192 tokens, and eight responses per input. The reported metric is mean@8 accuracy.</p><p>Models train on ViRL. Qwen3-VL models use 100 RL steps; the Qwen2.5-VL and Qwen2-VL groups use 200. RAPO selects the top 20% of token positions by entropy, with a visual-dependence coefficient of 0.01. The KL window is 3 for Qwen3-VL-2B-Instruct and 1 for the other main-result backbones.</p><p>See the paper for full settings, compute-matched comparisons, ablations, and additional backbone evaluations.</p></div></details>
+      </div>
+    </section>
+
+    <section class="section container" id="analysis" aria-labelledby="analysis-title">
+      <div class="section-heading"><p class="eyebrow">Mechanistic insights</p><h2 id="analysis-title">Visual influence that<br>outlasts the anchor.</h2><p>Mechanism analyses connect sparse reflection anchors with stronger visual-dependence signals later in the reasoning trajectory.</p></div>
+      <div class="analysis-lead"><div class="analysis-copy"><span class="analysis-number">01 / Retention</span><h3>Keep the continuation connected to the image.</h3><p>Correct trajectories retain stronger late-stage contrastive KL than incorrect ones. RAPO raises the token-wise KL profile beyond GRPO, including later stages of generation.</p></div><figure class="figure"><button class="figure-expand" type="button" data-figure="assets/images/trajectory-analysis.webp" data-title="Visual dependence along reasoning trajectories" aria-label="Expand trajectory analysis"><img src="assets/images/trajectory-analysis.webp" width="2600" height="412" alt="Three original trajectory plots show correct versus incorrect contrastive KL, visual attention, and RAPO versus GRPO token-wise KL over up to 2,500 tokens." loading="lazy"><span class="expand-label"><span aria-hidden="true">⤢</span> Expand</span></button><figcaption><span class="figure-number">Figure 5</span> Contrastive KL measures divergence between vision-conditioned and vision-masked next-token distributions.</figcaption></figure></div>
+      <div class="analysis-grid">
+        <article class="analysis-panel"><span class="analysis-number">02 / Selection</span><h3>Anchors align with reasoning decisions.</h3><p>High-entropy anchors concentrate around operation-selecting tokens such as <em>examine</em>, <em>reconsider</em>, and <em>identify</em>, and respond more strongly to visual perturbations.</p><figure class="figure"><button class="figure-expand" type="button" data-figure="assets/images/anchor-concentration.webp" data-title="Reflection-anchor token concentration" aria-label="Expand anchor token concentration"><img src="assets/images/anchor-concentration.webp" width="1521" height="1015" alt="Lollipop plot showing the fraction of occurrences of each token type selected as top-entropy anchors; reasoning-operation tokens show high concentrations." loading="lazy"><span class="expand-label"><span aria-hidden="true">⤢</span> Expand</span></button><figcaption><span class="figure-number">Figure 6a</span> Fraction of each token type’s occurrences selected as anchors.</figcaption></figure><button class="text-button" type="button" data-figure="assets/images/visual-sensitivity.webp" data-title="High-entropy anchors and sensitivity to visual perturbations">View visual sensitivity <span aria-hidden="true">↗</span></button></article>
+        <article class="analysis-panel"><span class="analysis-number">03 / Propagation</span><h3>A local change carries downstream.</h3><p>Masking visual access at anchors produces larger downstream KL reductions after RAPO training, supporting the persistence of anchor-mediated visual influence.</p><figure class="figure"><button class="figure-expand" type="button" data-figure="assets/images/downstream-propagation.webp" data-title="Downstream propagation of visual influence" aria-label="Expand downstream propagation analysis"><img src="assets/images/downstream-propagation.webp" width="1846" height="635" alt="Grouped bar plots comparing downstream KL changes under anchor visual masking: RAPO shows the largest reduction at next anchors and subsequent local tokens." loading="lazy"><span class="expand-label"><span aria-hidden="true">⤢</span> Expand</span></button><figcaption><span class="figure-number">Figure 7a–b</span> Downstream KL change under visual-token masking at selected anchors.</figcaption></figure><div class="analysis-note"><strong>Training, too.</strong><p>RAPO shows faster reward growth and higher reward values than GRPO in the reported Qwen3-VL training runs.</p><button class="text-button" type="button" data-figure="assets/images/training-dynamics.webp" data-title="RAPO and GRPO training reward curves">View training curves <span aria-hidden="true">↗</span></button></div></article>
+      </div>
+      <p class="analysis-footnote">Mechanism studies use 500 randomly sampled ViRL validation instances and Qwen3-VL-2B-Instruct. Contrastive KL is a visual-dependence diagnostic; these plots do not directly measure mutual information.</p>
+    </section>
+
+    <section class="section section-tint" id="case-study" aria-labelledby="case-title">
+      <div class="container"><div class="section-heading"><p class="eyebrow">A closer look</p><h2 id="case-title">From visual evidence<br>to the right geometric constraints.</h2><p>A real case from the paper compares the base model with the RAPO-trained policy.</p></div>
+        <div class="case-card"><div class="case-question"><div class="case-image"><img src="assets/images/geometry-example.png" width="197" height="122" alt="Rectangle ABCD with diagonals AC and BD intersecting at O. Point E lies on BO, and segment AE is perpendicular to BO." loading="lazy"></div><div><p class="eyebrow">Geometry · MMMath</p><h3>What is the length of OD?</h3><p>In rectangle ABCD, diagonals AC and BD intersect at O. AE is the perpendicular bisector of BO, and AE = √3 cm.</p></div></div>
+          <div class="case-comparison"><article><span class="answer-label base-label">Base model · incorrect</span><h3>OD = √(12/7) cm</h3><p>The trajectory treats triangle AOB as right-angled, introducing a geometric constraint that does not follow from the figure.</p><button class="text-button" type="button" data-figure="assets/images/case-base.webp" data-title="Base model: original token-wise KL visualization">Inspect original trajectory <span aria-hidden="true">↗</span></button></article><article class="case-ours"><span class="answer-label">RAPO · correct</span><h3>OD = 2 cm</h3><p>The trajectory uses coordinates and the perpendicularity of AE and BO to recover the rectangle’s geometric constraints.</p><button class="text-button" type="button" data-figure="assets/images/case-rapo.webp" data-title="RAPO: original token-wise KL visualization">Inspect original trajectory <span aria-hidden="true">↗</span></button></article></div>
+          <p class="case-caption">Original trajectories and token-wise contrastive KL visualizations are available in the paper’s case study. This example illustrates one observed outcome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container abstract-section" aria-labelledby="abstract-title"><div class="section-heading"><p class="eyebrow">The paper</p><h2 id="abstract-title">Abstract</h2></div><p>Long chain-of-thought (CoT) reasoning improves large vision–language models, but visual information often fades during generation, limiting long-horizon multimodal reasoning. Existing methods either re-inject vision at inference or train policies for stronger grounding, but where to intervene relies on perception heuristics rather than principled gain analysis, and how local visual influence propagates remains implicit. We study this problem from an information-theoretic standpoint and derive a lower bound on the downstream visual gain of a one-step intervention, which suggests two factors: local branching room (token entropy) and downstream visual propagation potential (suffix divergence from a vision-marginalized reference). Guided by this analysis, we propose reflection-anchor policy optimization (RAPO), a GRPO-based policy optimization method that selects high-entropy reflection anchors and optimizes a chain-masked finite-window KL surrogate for downstream visual dependence. Experiments on reasoning-intensive and general-domain benchmarks show that RAPO delivers substantial gains over strong baselines across multiple LVLM backbones. Mechanism analyses further indicate that reflection anchors are enriched for visually sensitive decision points and that RAPO increases contrastive visual-dependence signals along generated trajectories.</p></section>
+
+    <section class="citation-section" id="citation" aria-labelledby="citation-title"><div class="container"><div class="citation-heading"><div><p class="eyebrow">Build on this work</p><h2 id="citation-title">Citation</h2></div><button class="button copy-button" id="copy-citation" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></svg><span>Copy BibTeX</span></button></div><pre><code id="bibtex">@article{gong2026rapo,
+  title={Reflection Anchors for Propagation-Aware Visual Retention
+         in Long-Chain Multimodal Reasoning},
+  author={Gong, Xuan and Huang, Hanbo and Zheng, Hao and Zhang, Yiran
+          and Dai, Wenbin and Zhao, Weishu and Liang, Shiyu},
+  journal={arXiv preprint arXiv:2605.09614},
+  year={2026},
+  doi={10.48550/arXiv.2605.09614},
+  url={https://arxiv.org/abs/2605.09614}
+}</code></pre><p id="copy-status" class="copy-status" aria-live="polite"></p></div></section>
+  </main>
+
+  <footer class="site-footer container"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">R<span></span></span>RAPO</a><p>Reflection-Anchor Policy Optimization · NeurIPS 2026</p><a href="mailto:gongxuan0610@sjtu.edu.cn">Contact <span aria-hidden="true">↗</span></a></footer>
+
+  <dialog id="figure-dialog" aria-labelledby="dialog-title"><div class="dialog-toolbar"><h2 id="dialog-title">Figure</h2><div><label for="figure-zoom" class="sr-only">Figure zoom</label><select id="figure-zoom" aria-label="Figure zoom"><option value="100">100%</option><option value="150">150%</option><option value="200">200%</option></select><a id="figure-original" target="_blank" rel="noopener noreferrer">Full resolution ↗</a><button id="close-figure" type="button" aria-label="Close figure">×</button></div></div><div class="dialog-image-scroll"><img id="dialog-image" alt=""></div></dialog>
+</body>
+</html>
