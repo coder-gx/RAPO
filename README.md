@@ -206,7 +206,7 @@ python evaluation/vllm_infer.py \
     --batch_size 512
 ```
 
-See `evaluation/README.md` for the full benchmark list. All paper results are **mean accuracy @ 8** with temperature 1.0.
+See [the evaluation README](evaluation/README.md) for the full benchmark list. The main results report **mean accuracy @ 8** with sampling temperature 1.0. For Appendix H.2, the Base row is reused from the main experiments (temperature 1.0), while all four DAPO-based rows use temperature 0.6.
 
 ## 📚 Datasets and Benchmarks
 
